@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Rakhi For You</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <div id="nameEntryScreen">
+            <h1>Happy Raksha Bandhan!</h1>
+            <p>A bond of love, a thread of protection.</p>
+            <div class="input-group">
+                <label for="sisterNameInput">Please enter your name, dear Sister:</label>
+                <input type="text" id="sisterNameInput" placeholder="e.g., Priya">
+                <button id="proceedButton">Continue →</button>
+            </div>
+        </div>
+
+        <div id="mainExperienceScreen" class="hidden">
+            <div id="rakhiScene" class="rakhi-scene">
+                <h1>A Virtual Rakhi For You, <span id="sisterNameDisplay"></span>!</h1>
+                <p>Click the button to tie the sacred thread.</p>
+                <div class="rakhi">
+                    <div class="rakhi-thread left"></div>
+                    <div class="rakhi-centerpiece">
+                        <div class="rakhi-side-bead"></div>
+                        <div class="rakhi-gem"></div>
+                        <div class="rakhi-side-bead"></div>
+                    </div>
+                    <div class="rakhi-thread right"></div>
+                </div>
+                <button id="tieButton">Tie the Rakhi</button>
+            </div>
+
+            <div id="giftSection" class="hidden">
+                <div class="revealed-gift">
+                    <h1>With Lots of Love!</h1>
+                    <h2>Here is your gift</h2>
+                    <img id="giftImage" src="/iphone16.png" alt="iPhone 16 Gift">
+                </div>
+            </div>
+        </div>
+
+        <div id="barfiContainer"></div>
+        <div id="confettiContainer"></div>
+
+    </div>
+
+    <audio id="backgroundMusic" src="/sitar.mp3" preload="auto" loop></audio>
+<footer class="footer">Made with &hearts; by Shubham Verma</footer>
+    <script src="script.js"></script>
+</body>
+</html>

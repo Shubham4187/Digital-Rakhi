@@ -1,0 +1,180 @@
+/* --- Global Styles & Setup --- */
+:root {
+    --color-red: #D92E4A;
+    --color-saffron: #F39C12;
+    --color-gold: #FFD700;
+    --color-dark-gold: #DAA520;
+    --color-cream: #FFF5E1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Garamond', 'Times New Roman', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-red), var(--color-saffron));
+    overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* --- Main Card UI --- */
+.card {
+    position: relative;
+    width: 90%;
+    max-width: 450px; /* Made the card slightly wider for more space */
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+    color: var(--color-cream);
+    overflow: hidden;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: var(--color-gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-size: 2em;
+}
+
+p {
+    margin-bottom: 25px;
+    font-size: 1.2em;
+}
+
+.footer{
+  position: absolute;
+  color: #070707;
+  margin-top: 30rem;
+}
+
+/* --- Screen 1: Name Entry --- */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+.input-group label { font-size: 1.1em; }
+#sisterNameInput {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid var(--color-dark-gold);
+    background-color: var(--color-cream);
+    text-align: center;
+    font-size: 1.1em;
+    color: var(--color-red);
+}
+#sisterNameInput::placeholder { color: #c9b99a; }
+#proceedButton {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    background-color: var(--color-red);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#proceedButton:hover { background-color: var(--color-dark-gold); transform: scale(1.05); }
+
+/* --- Elegant Rakhi Styling & Animation --- */
+.rakhi-scene { transition: opacity 0.5s ease-out; }
+.rakhi { position: relative; height: 80px; margin-bottom: 30px; display: flex; justify-content: center; align-items: center; }
+.rakhi-thread { position: absolute; height: 5px; width: 150px; background: linear-gradient(90deg, #8c5a0c, #d18a14, #ffb62b, #d18a14, #8c5a0c); box-shadow: 0 1px 3px rgba(0,0,0,0.3); border-radius: 3px; z-index: 1; transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+.rakhi-thread.left { left: 0; transform-origin: right center; }
+.rakhi-thread.right { right: 0; transform-origin: left center; }
+.rakhi-centerpiece { display: flex; align-items: center; justify-content: center; position: relative; z-index: 5; transition: filter 1s ease-in-out 1s; }
+.rakhi-gem { width: 40px; height: 40px; background: radial-gradient(circle, #ff6b81, #d92e4a); border: 3px solid var(--color-gold); border-radius: 50%; box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 0 10px rgba(0,0,0,0.3); margin: 0 10px; }
+.rakhi-side-bead { width: 12px; height: 12px; background-color: var(--color-gold); border-radius: 50%; border: 1px solid var(--color-dark-gold); }
+.rakhi-scene.tied .rakhi-thread.left { transform: translateX(60px) rotate(-15deg); }
+.rakhi-scene.tied .rakhi-thread.right { transform: translateX(-60px) rotate(15deg); }
+.rakhi-scene.tied .rakhi-centerpiece { filter: drop-shadow(0 0 15px var(--color-gold)); }
+#tieButton {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    background-color: var(--color-red);
+    border: 2px solid var(--color-gold);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#tieButton:hover { background-color: var(--color-dark-gold); transform: scale(1.05); }
+#tieButton:disabled { background-color: #888; border-color: #666; cursor: not-allowed; transform: none; }
+
+/* --- NEW: Gift Reveal Styling --- */
+#giftSection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px; /* Increased height for more vertical space */
+}
+
+.revealed-gift {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.15); /* Slightly lighter for better contrast */
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--color-cream);
+}
+
+.revealed-gift h1 {
+    font-size: 1.8em;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.revealed-gift h2 {
+    font-size: 1.4em;
+    margin-bottom: 25px;
+    color: var(--color-gold);
+    font-weight: normal;
+}
+
+#giftImage {
+    width: 180px; /* iPhone image size */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: opacity 1s ease-out 0.3s, transform 1s ease-out 0.3s;
+}
+
+#giftImage.reveal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* --- Barfi & Confetti Animations --- */
+#barfiContainer, #confettiContainer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.barfi { position: absolute; width: 30px; height: 30px; background-color: #f0e68c; border: 1px solid #ccc; transform: rotate(45deg); animation: floatUp 5s linear infinite; }
+@keyframes floatUp { from { bottom: -50px; opacity: 1; } to { bottom: 100%; opacity: 0; transform: rotate(405deg); } }
+.confetti { position: absolute; width: 8px; height: 15px; opacity: 0; animation: fallDown 4s linear infinite; }
+@keyframes fallDown { from { top: -20px; opacity: 1; } to { top: 100%; opacity: 0; transform: rotate(720deg); } }
+
+/* --- Responsive Design --- */
+@media (max-width: 480px) {
+    .card { padding: 20px; }
+    h1, .revealed-gift h1 { font-size: 1.5em; }
+    .revealed-gift h2 { font-size: 1.2em; }
+    .rakhi-thread { width: 110px; }
+}
